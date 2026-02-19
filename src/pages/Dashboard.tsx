@@ -26,15 +26,13 @@ const Dashboard = () => {
   return (
     <AppLayout>
       <div className="px-5 pt-5 space-y-6 fade-in">
-        {/* Header */}
         <div>
           <p className="text-muted-foreground text-sm">Buenos días ☀️</p>
           <h1 className="text-2xl font-bold mt-1">
-            Hola, <span className="gold-text">Estilista</span>
+            Hola, <span className="brand-text">Estilista</span>
           </h1>
         </div>
 
-        {/* Stats Grid */}
         <div className="grid grid-cols-2 gap-3">
           {stats.map((stat) => (
             <div key={stat.label} className="stat-card-gradient rounded-2xl p-4 border border-border/30">
@@ -52,23 +50,19 @@ const Dashboard = () => {
           ))}
         </div>
 
-        {/* Recent Appointments */}
         <div>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-lg font-semibold text-foreground">Próximas citas</h2>
-            <button className="text-sm text-primary flex items-center gap-1 hover:text-gold-glow transition-colors">
+            <button className="text-sm text-primary flex items-center gap-1 hover:text-rose-light transition-colors">
               Ver todas <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
           <div className="space-y-3">
             {recentAppointments.map((apt, i) => (
-              <div
-                key={i}
-                className="glass-card p-4 flex items-center justify-between"
-              >
+              <div key={i} className="glass-card p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-sm font-bold text-primary-foreground">
+                  <div className="w-10 h-10 rounded-full brand-gradient flex items-center justify-center text-sm font-bold text-primary-foreground">
                     {apt.name.charAt(0)}
                   </div>
                   <div>

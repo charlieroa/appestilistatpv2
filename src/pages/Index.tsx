@@ -1,2 +1,2 @@
-import Login from "./Login";
-export default Login;
+import WizardOnboarding from "./WizardOnboarding";
+export default WizardOnboarding;
