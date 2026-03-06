@@ -6,8 +6,8 @@ import { Scissors, CalendarDays, Users, Sparkles, ArrowRight, ChevronRight } fro
 const steps = [
   {
     icon: Scissors,
-    title: "Tu estudio, tu estilo",
-    subtitle: "Gestiona tu negocio desde la palma de tu mano",
+    title: "Bienvenido a TuPelukeria",
+    subtitle: "Gestiona tu negocio desde la palma de tu mano — tupelukeria.com",
     accent: "brand-gradient",
   },
   {

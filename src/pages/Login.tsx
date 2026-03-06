@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, Scissors } from "lucide-react";
+import { useAuth } from "@/lib/auth";
+import { toast } from "sonner";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -9,14 +11,29 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const { login, isAuthenticated } = useAuth();
 
-  const handleLogin = (e: React.FormEvent) => {
+  if (isAuthenticated) {
+    navigate("/dashboard", { replace: true });
+    return null;
+  }
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!email || !password) {
+      toast.error("Ingresa email y contraseña");
+      return;
+    }
     setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await login(email, password);
       navigate("/dashboard");
-    }, 1200);
+    } catch (err: any) {
+      const msg = err.response?.data?.error || "Error al iniciar sesión";
+      toast.error(msg);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -36,10 +53,10 @@ const Login = () => {
             <Scissors className="w-8 h-8 text-primary-foreground" />
           </div>
           <h1 className="text-3xl font-bold tracking-tight">
-            <span className="brand-text">Estilo</span>
-            <span className="text-foreground">Pro</span>
+            <span className="brand-text">TuPelu</span>
+            <span className="text-foreground">keria</span>
           </h1>
-          <p className="text-muted-foreground text-sm">Tu espacio profesional</p>
+          <p className="text-muted-foreground text-sm">tupelukeria.com</p>
         </div>
 
         {/* Form */}
